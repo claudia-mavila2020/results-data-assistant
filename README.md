@@ -4,8 +4,9 @@
 
 > All data in this repository is **synthetic** (fictitious projects and countries). The project reproduces, with invented data, an approach I prototyped professionally for querying the results data (logframes) of a portfolio of ~200 rural development projects in a UN agency.
 
-<!-- After running the app, save a screenshot as docs/img/chat_demo.png and uncomment the next line -->
-<!-- ![Chat interface](docs/img/chat_demo.png) -->
+![Chat interface](docs/img/chat_demo.png)
+
+<sub>Interface preview. The SQL and the table are real results on the synthetic data; the answer text is illustrative. Run the app locally to see the output of your own model.</sub>
 
 ---
 
