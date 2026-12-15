@@ -1,0 +1,110 @@
+[
+  {
+    "id": "Q01",
+    "category": "counting",
+    "question": "How many projects are there?",
+    "reference_sql": "SELECT COUNT(DISTINCT project_id) FROM results"
+  },
+  {
+    "id": "Q02",
+    "category": "counting",
+    "question": "How many countries are there?",
+    "reference_sql": "SELECT COUNT(DISTINCT country) FROM results"
+  },
+  {
+    "id": "Q03",
+    "category": "counting",
+    "question": "How many projects are there in each region?",
+    "reference_sql": "SELECT region, COUNT(DISTINCT project_id) FROM results GROUP BY region"
+  },
+  {
+    "id": "Q04",
+    "category": "filtering",
+    "question": "How many projects are there in the APR region?",
+    "reference_sql": "SELECT COUNT(DISTINCT project_id) FROM results WHERE region = 'APR'"
+  },
+  {
+    "id": "Q05",
+    "category": "filtering",
+    "question": "Which region has the most projects?",
+    "reference_sql": "SELECT region FROM results GROUP BY region ORDER BY COUNT(DISTINCT project_id) DESC LIMIT 1"
+  },
+  {
+    "id": "Q06",
+    "category": "filtering",
+    "question": "How many projects are currently available for disbursement?",
+    "reference_sql": "SELECT COUNT(DISTINCT project_id) FROM results WHERE project_status = 'Available for Disbursement'"
+  },
+  {
+    "id": "Q07",
+    "category": "markers",
+    "question": "How many projects are gender transformational?",
+    "reference_sql": "SELECT COUNT(DISTINCT project_id) FROM results WHERE gender_transformational = 'TRUE'"
+  },
+  {
+    "id": "Q08",
+    "category": "markers",
+    "question": "How many projects have no information on the youth-sensitive marker?",
+    "reference_sql": "SELECT COUNT(DISTINCT project_id) FROM results WHERE youth_sensitive = 'N/A'"
+  },
+  {
+    "id": "Q09",
+    "category": "markers",
+    "question": "How many projects are both climate finance and nutrition sensitive?",
+    "reference_sql": "SELECT COUNT(DISTINCT project_id) FROM results WHERE climate_finance = 'TRUE' AND nutrition_sensitive = 'TRUE'"
+  },
+  {
+    "id": "Q10",
+    "category": "dates",
+    "question": "How many projects were approved by the Executive Board in 2020?",
+    "reference_sql": "SELECT COUNT(DISTINCT project_id) FROM results WHERE substr(eb_approval_date, 7, 4) = '2020'"
+  },
+  {
+    "id": "Q11",
+    "category": "dates",
+    "question": "How many projects were approved by the Executive Board each year?",
+    "reference_sql": "SELECT substr(eb_approval_date, 7, 4), COUNT(DISTINCT project_id) FROM results GROUP BY 1"
+  },
+  {
+    "id": "Q12",
+    "category": "disaggregation",
+    "question": "How many women received services in the latest reporting year?",
+    "reference_sql": "SELECT SUM(cumulative_value) FROM results WHERE indicator LIKE '1  %' AND multiplier = 'Females' AND reporting_year = (SELECT MAX(reporting_year) FROM results)"
+  },
+  {
+    "id": "Q13",
+    "category": "disaggregation",
+    "question": "How many women and how many men received services in the latest reporting year?",
+    "reference_sql": "SELECT multiplier, SUM(cumulative_value) FROM results WHERE indicator LIKE '1  %' AND multiplier IN ('Females', 'Males') AND reporting_year = (SELECT MAX(reporting_year) FROM results) GROUP BY multiplier"
+  },
+  {
+    "id": "Q14",
+    "category": "disaggregation",
+    "question": "How many households have been reached in total in the latest reporting year?",
+    "reference_sql": "SELECT SUM(cumulative_value) FROM results WHERE indicator LIKE '1.a%' AND multiplier = 'Households' AND reporting_year = (SELECT MAX(reporting_year) FROM results)"
+  },
+  {
+    "id": "Q15",
+    "category": "targets",
+    "question": "How many projects are below 50% of their mid-term target for households reached in the latest reporting year?",
+    "reference_sql": "SELECT COUNT(DISTINCT project_id) FROM results WHERE indicator LIKE '1.a%' AND multiplier = 'Households' AND reporting_year = (SELECT MAX(reporting_year) FROM results) AND mid_target > 0 AND 100.0 * cumulative_value / mid_target < 50"
+  },
+  {
+    "id": "Q16",
+    "category": "targets",
+    "question": "How many projects have already reached their mid-term target for persons trained in the latest reporting year?",
+    "reference_sql": "SELECT COUNT(DISTINCT project_id) FROM results WHERE indicator LIKE '1.1.4%' AND multiplier = 'Total persons trained' AND reporting_year = (SELECT MAX(reporting_year) FROM results) AND mid_target > 0 AND cumulative_value >= mid_target"
+  },
+  {
+    "id": "Q17",
+    "category": "indicators",
+    "question": "How many projects use the core indicator on households reached?",
+    "reference_sql": "SELECT COUNT(DISTINCT project_id) FROM results WHERE indicator LIKE '1.a%'"
+  },
+  {
+    "id": "Q18",
+    "category": "indicators",
+    "question": "How many project-specific indicators are there?",
+    "reference_sql": "SELECT COUNT(DISTINCT indicator_id) FROM results WHERE indicator_type = 'Project-specific'"
+  }
+]
